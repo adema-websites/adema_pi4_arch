@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adema Pi OS - Documentación Técnica</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #27ae60;
+            --bg: #f8f9fa;
+            --text: #333;
+            --code-bg: #2d2d2d;
+            --code-text: #f8f8f2;
+        }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        
+        /* Headers */
+        header { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 40px; }
+        h1 { margin: 0; color: var(--primary); font-size: 2.5em; }
+        h2 { color: var(--primary); border-left: 5px solid var(--accent); padding-left: 15px; margin-top: 40px; }
+        h3 { color: #555; margin-top: 25px; }
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px 15px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background-color: var(--primary); color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        
+        /* Code Blocks */
+        pre { background: var(--code-bg); color: var(--code-text); padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; position: relative; }
+        code { font-family: 'Consolas', monospace; color: #e74c3c; background: #eee; padding: 2px 6px; border-radius: 4px; }
+        pre code { background: transparent; color: inherit; padding: 0; }
+        
+        /* Badges */
+        .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; }
+        .success { background: #d4edda; color: #155724; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        
+        /* Copy Button */
+        .copy-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white; cursor: pointer; padding: 5px 10px; border-radius: 4px; font-size: 0.8em; }
+        .copy-btn:hover { background: rgba(255,255,255,0.4); }
+
+        .warning-box { background: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 15px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Adema Pi OS <span style="font-size:0.5em; vertical-align:middle;" class="badge success">GOLDEN IMAGE V1.0</span></h1>
+        <p><strong>Fecha de Auditoría:</strong> 10 Diciembre 2025 | <strong>Target:</strong> Raspberry Pi 4</p>
+    </header>
+
+    <div class="warning-box">
+        <strong>Nota de Ingeniería:</strong> Esta imagen utiliza <strong>Ubuntu 25.04 (Plucky Puffin)</strong>. Es una versión avanzada con Kernel 6.14. Asegurar compatibilidad de drivers antes de migrar a hardware muy antiguo.
+    </div>
+
+    <h2>1. Stack Tecnológico (Auditoría Real)</h2>
+    <p>Versiones exactas extraídas del entorno de producción:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Componente</th>
+                <th>Versión Detectada</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Sistema Operativo</strong></td>
+                <td>Ubuntu 25.04 (Plucky Puffin)</td>
+                <td><span class="badge success">Bleeding Edge</span></td>
+            </tr>
+            <tr>
+                <td><strong>Kernel Linux</strong></td>
+                <td>6.14.0-1019-raspi</td>
+                <td>Estable</td>
+            </tr>
+            <tr>
+                <td><strong>Python (Entorno)</strong></td>
+                <td>Python 3.13.3</td>
+                <td>En venv</td>
+            </tr>
+            <tr>
+                <td><strong>Base de Datos</strong></td>
+                <td>PostgreSQL 17.7</td>
+                <td>Servicio Activo</td>
+            </tr>
+            <tr>
+                <td><strong>Web Server Proxy</strong></td>
+                <td>Nginx 1.26.3</td>
+                <td>Puerto 80 -> 8000</td>
+            </tr>
+            <tr>
+                <td><strong>Navegador Kiosco</strong></td>
+                <td>Chromium 143.0.7499.40 (Snap)</td>
+                <td>Modo Kiosco</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Arquitectura de Archivos</h2>
+    <p>Ubicación física de los componentes críticos en el disco:</p>
+    
+    <h3>📂 Aplicación Principal</h3>
+    <ul>
+        <li><strong>Ruta Base:</strong> <code>/home/adema/aplicaciones/adema_pi4/</code></li>
+        <li><strong>Entorno Virtual:</strong> <code>/home/adema/aplicaciones/venv/</code></li>
+        <li><strong>Base de Datos (Dev):</strong> <code>/home/adema/aplicaciones/adema_pi4/db.sqlite3</code> (Solo si no se usa Postgres)</li>
+        <li><strong>Settings:</strong> <code>/home/adema/aplicaciones/adema_pi4/adema/settings.py</code></li>
+    </ul>
+
+    <h3>⚙️ Scripts de Sistema</h3>
+    <ul>
+        <li><strong>Orquestador de Arranque:</strong> <code>/home/adema/boot_kiosk.sh</code> <span class="badge info">Permisos: 775</span></li>
+        <li><strong>Activador (First Boot):</strong> <code>/home/adema/activador/main.py</code> (o en root aplicaciones según deploy)</li>
+        <li><strong>Autostart GUI:</strong> <code>/home/adema/.config/openbox/autostart</code></li>
+        <li><strong>Flag de Activación:</strong> <code>/home/adema/.activado</code> (Si existe = Modo Producción)</li>
+    </ul>
+
+    <h2>3. Procedimientos de Mantenimiento (Copy & Paste)</h2>
+    
+    <h3>A. Actualizar Código (Deploy)</h3>
+    <p>Usar este bloque para descargar la última versión de GitHub y aplicarla en la Pi.</p>
+    <pre><code># 1. Entrar a la carpeta del proyecto
+cd /home/adema/aplicaciones/adema_pi4
+
+# 2. Descargar cambios (asumiendo git configurado)
+git pull origin main
+
+# 3. Actualizar dependencias y base de datos
+source ../venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic --noinput
+
+# 4. Reiniciar servicios
+sudo systemctl restart adema
+sudo systemctl restart nginx
+
+echo "¡Actualización Completada!"</code><button class="copy-btn" onclick="navigator.clipboard.writeText(this.parentElement.innerText.replace('Copy', ''))">Copiar</button></pre>
+
+    <h3>B. Factory Reset (Borrar Datos de Cliente)</h3>
+    <p>Ejecutar esto antes de entregar el equipo a un cliente nuevo para que aparezca el asistente de configuración.</p>
+    <pre><code># Borrar el archivo testigo
+rm /home/adema/.activado
+
+# Borrar logs antiguos (Opcional)
+sudo rm -rf /home/adema/logs/*
+
+# Apagar para entrega
+sudo shutdown now</code></pre>
+
+    <h3>C. Diagnóstico Rápido</h3>
+    <p>Si algo falla, ejecuta estos comandos para ver dónde duele:</p>
+    <pre><code># Ver estado del servicio Django
+sudo systemctl status adema
+
+# Ver logs de errores web en tiempo real
+tail -f /home/adema/logs/gunicorn_error.log
+
+# Ver temperatura del procesador
+cat /sys/class/thermal/thermal_zone0/temp | awk '{print $1/1000 "°C"}'</code></pre>
+
+</div>
+
+</body>
+</html>
